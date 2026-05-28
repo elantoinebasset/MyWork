@@ -9,10 +9,13 @@
     <script th:src="@{/}"></script></head>
 <body>
     <h1 th:text="${message}">Message par défaut</h1>
+    <div class="Menu">
     <button onclick="window.location.href='/CreateAccount'"> Créer un compte </button>
+    </div>
+
+    <div class="Menu">
     <button onclick="window.location.href='/ConnectAccount'"> Se Connecter </button>
-    <form action="" method="get">
-    </form>
+    </div>
 
 </body>
 </html>

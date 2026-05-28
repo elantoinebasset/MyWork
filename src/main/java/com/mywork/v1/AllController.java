@@ -1,5 +1,6 @@
 package com.mywork.v1;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,7 +24,12 @@ public class AllController {
     }
 
     @GetMapping("/ConnectAccount")
-    public String cometoconnectaccount(Model model) {
+    public String cometoconnectaccount(Model model,Authentication authentication) {
+        if (authentication != null && authentication.isAuthenticated()) {
+        System.out.println("Utilisateur connecté : " + authentication.getName());
+    } else {
+        System.out.println("Utilisateur non connecté");
+    }
         model.addAttribute("ConnectAccountOpened", "Bienvenue sur la page de connection");
         return "ConnectAccount";
     }

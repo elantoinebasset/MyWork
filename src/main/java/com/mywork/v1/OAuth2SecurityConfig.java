@@ -25,7 +25,7 @@ public class OAuth2SecurityConfig {
             )
             .oauth2Login(oauth2 -> oauth2
                 .loginPage("/ConnectAccount")
-                .defaultSuccessUrl("/claims", true)
+                .defaultSuccessUrl("/ConnectAccount", true)
                 .authorizationEndpoint(authorization -> authorization// Force Google à afficher la page de sélection de compte
                     .authorizationRequestResolver(
                         authorizationRequestResolver(clientRegistrationRepository)
