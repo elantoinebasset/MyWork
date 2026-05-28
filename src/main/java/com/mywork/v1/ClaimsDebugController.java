@@ -17,12 +17,21 @@ package com.mywork.v1;
      public ClaimsDebugController(ObjectMapper mapper) {
          this.mapper = mapper;
      }
-     @GetMapping(value = "/claims", produces = "application/json")
-     public ResponseEntity<String> get(@AuthenticationPrincipal OidcUser oidcUser) {
-         try {
-             return ResponseEntity.ok(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(oidcUser.getClaims()));
-         } catch (JsonProcessingException e) {
-             throw new RuntimeException(e);
-         }
-     }
+        @GetMapping(value = "/claims", produces = "application/json")
+        public ResponseEntity<String> get(@AuthenticationPrincipal OidcUser oidcUser) {
+            if (oidcUser == null) {
+                return ResponseEntity.status(401).body("Non authentifié");
+            }
+            try {
+                return ResponseEntity.ok(
+                    mapper.writerWithDefaultPrettyPrinter()
+                        .writeValueAsString(oidcUser.getClaims())
+                );
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+
+
  }
