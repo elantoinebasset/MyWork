@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Connexion</title>
     <link rel="stylesheet" th:href="@{/css/index.css}">
-
 </head>
 <body>
-        <h1 th:text="${message}">Message par défaut</h1>
+    <h1 th:text="${ConnectAccountOpened}">Message par défaut</h1>
     <div>
         <h4><a th:href="@{/oauth2/authorization/google}">Login with Google</a></h4>
     </div>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Se déconnecter</button>
+    </form>
+
 </body>
 </html>
